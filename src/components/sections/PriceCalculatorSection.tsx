@@ -143,7 +143,7 @@ export default function PriceCalculatorSection() {
   const [isCalculating, setIsCalculating] = useState(false);
   const [showQuickDates, setShowQuickDates] = useState(false);
   const [showAllCategories, setShowAllCategories] = useState(false);
-  const [showReservationModal, setShowReservationModal] = useState(false);
+  const [showCotacaoModal, setShowCotacaoModal] = useState(false);
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
   const [clientPhone, setClientPhone] = useState('');
@@ -356,10 +356,10 @@ export default function PriceCalculatorSection() {
     setTimeout(() => setIsCalculating(false), 1000);
   };
 
-  // Handle reservation
-  const handleReservation = () => {
+  // Handle cotação
+  const handleCotacao = () => {
     if (total > 0) {
-      setShowReservationModal(true);
+      setShowCotacaoModal(true);
     }
   };
 
@@ -462,13 +462,13 @@ export default function PriceCalculatorSection() {
       'Suburban': '🚛 Suburban - SUV grande premium'
     };
 
-    const whatsappMessage = `🚗 *NOVA RESERVA ASX RENTAL*\n` +
+    const whatsappMessage = `🚗 *NOVA COTAÇÃO ASX RENTAL*\n` +
       `══════════════════════════════════════\n\n` +
       `👤 *DADOS DO CLIENTE*\n` +
       `• Nome: ${sanitizedName}\n` +
       `• WhatsApp: ${sanitizedPhone}\n` +
       `• Email: ${sanitizedEmail}\n\n` +
-      `🚙 *DETALHES DA RESERVA*\n` +
+      `🚙 *DETALHES DA COTAÇÃO*\n` +
       `• Veículo: ${selectedCategory ? (categoryDetails[selectedCategory as keyof typeof categoryDetails] || selectedCategory) : 'Não selecionado'}\n` +
       `• Passageiros: ${passengers} ${passengers === 1 ? 'pessoa' : 'pessoas'}\n` +
       `• Cadeirinha: ${needsCarSeat ? `Sim (${carSeatQuantity}x)` : 'Não necessário'}\n\n` +
@@ -495,8 +495,8 @@ export default function PriceCalculatorSection() {
       `• ✅ Seguro completo incluído\n` +
       `• ✅ Suporte 24/7 em português\n` +
       `• ✅ Combustível: cliente devolve como recebeu\n\n` +
-      `⏰ Reserva realizada em: ${new Date().toLocaleString('pt-BR')}\n` +
-      `🌐 Origem: Sistema de Reservas ASX\n` +
+      `⏰ Cotação realizada em: ${new Date().toLocaleString('pt-BR')}\n` +
+      `🌐 Origem: Sistema de Cotações ASX\n` +
       `══════════════════════════════════════\n\n` +
       `*Cliente aguarda confirmação e próximos passos!* 📞`;
 
@@ -505,7 +505,7 @@ export default function PriceCalculatorSection() {
     window.open(whatsappUrl, '_blank');
     
     // Reset form and show success feedback
-    setShowReservationModal(false);
+    setShowCotacaoModal(false);
     setModalStep(1);
     setClientName('');
     setClientEmail('');
@@ -1421,7 +1421,7 @@ export default function PriceCalculatorSection() {
                             <div className="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-400/30">
                               <Calculator className="w-6 h-6 text-emerald-400" />
                             </div>
-                            Sua Reserva Está Quase Pronta!
+                            Sua Cotação Está Quase Pronta!
                           </div>
                           <div className="flex items-center justify-center gap-3 text-sm font-medium">
                             <CheckCircle className="w-4 h-4 text-emerald-400" />
@@ -1445,7 +1445,7 @@ export default function PriceCalculatorSection() {
                             {/* Header */}
                             <div className="flex items-center justify-between" style={{ marginBottom: 'var(--space-2)' }}>
                               <div>
-                                <h3 className="text-white font-bold text-lg sm:text-2xl tracking-wide">Resumo da Reserva</h3>
+                                <h3 className="text-white font-bold text-lg sm:text-2xl tracking-wide">Resumo da Cotação</h3>
                               </div>
                               <motion.div 
                                 className="w-3 h-3 bg-emerald-400 rounded-full"
@@ -1550,7 +1550,7 @@ export default function PriceCalculatorSection() {
                             <motion.button
                               className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold text-base sm:text-lg rounded-xl transition-all duration-300 shadow-lg shadow-emerald-500/25 group"
                               style={{ padding: 'clamp(1rem, 3vw, 1.25rem) clamp(1.5rem, 4vw, 2rem)', marginTop: 'var(--space-2)' }}
-                              onClick={handleReservation}
+                              onClick={handleCotacao}
                               whileHover={{ 
                                 scale: 1.01,
                                 y: -2,
@@ -1563,7 +1563,7 @@ export default function PriceCalculatorSection() {
                             >
                               <div className="flex items-center justify-center gap-3">
                                 <MessageCircle className="hidden sm:block w-5 h-5" />
-                                <span className="text-sm sm:text-base">FINALIZAR RESERVA</span>
+                                <span className="text-sm sm:text-base">FINALIZAR COTAÇÃO</span>
                                 <ArrowRight className="hidden sm:block w-5 h-5 group-hover:translate-x-1 transition-transform" />
                               </div>
                             </motion.button>
@@ -1663,9 +1663,9 @@ export default function PriceCalculatorSection() {
           </div>
         </motion.section>
 
-        {/* Sophisticated Reservation Modal */}
+        {/* Sophisticated Cotação Modal */}
         <AnimatePresence>
-          {showReservationModal && (
+          {showCotacaoModal && (
             <motion.div
               className="fixed inset-0 z-50 flex items-center justify-center p-4"
               initial={{ opacity: 0 }}
@@ -1678,7 +1678,7 @@ export default function PriceCalculatorSection() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                onClick={() => setShowReservationModal(false)}
+                onClick={() => setShowCotacaoModal(false)}
               />
               
               {/* Modal Content */}
@@ -1718,7 +1718,7 @@ export default function PriceCalculatorSection() {
                 {/* Close Button */}
                 <motion.button
                   className="absolute top-4 right-4 z-20 w-8 h-8 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-white/70 hover:text-white transition-all duration-300"
-                  onClick={() => setShowReservationModal(false)}
+                  onClick={() => setShowCotacaoModal(false)}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                 >
@@ -1763,7 +1763,7 @@ export default function PriceCalculatorSection() {
                         <>
                           CONFIRME SUA{' '}
                           <span className="text-transparent bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-400 bg-clip-text">
-                            RESERVA
+                            COTAÇÃO
                           </span>
                         </>
                       ) : (
@@ -1785,8 +1785,8 @@ export default function PriceCalculatorSection() {
                       transition={{ duration: 0.8, delay: 0.6 }}
                     >
                       {modalStep === 1 
-                        ? 'Revise cuidadosamente todos os detalhes da sua reserva antes de prosseguir para a próxima etapa.'
-                        : 'Complete suas informações para que possamos finalizar sua reserva com total segurança.'
+                        ? 'Revise cuidadosamente todos os detalhes da sua cotação antes de prosseguir para a próxima etapa.'
+                        : 'Complete suas informações para que possamos finalizar sua cotação com total segurança.'
                       }
                     </motion.p>
                     
@@ -2213,7 +2213,7 @@ export default function PriceCalculatorSection() {
                   >
                     {/* Secondary Button */}
                     <motion.button
-                      onClick={modalStep === 1 ? () => setShowReservationModal(false) : backToSummary}
+                      onClick={modalStep === 1 ? () => setShowCotacaoModal(false) : backToSummary}
                       className="group relative bg-white/8 backdrop-blur-sm border border-white/20 text-white font-semibold tracking-wide uppercase overflow-hidden transition-all duration-400"
                       style={{ 
                         padding: 'clamp(0.75rem, 3vw, 1rem) clamp(1.5rem, 5vw, 2rem)',
