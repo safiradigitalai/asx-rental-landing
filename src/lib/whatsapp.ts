@@ -14,12 +14,12 @@ export interface LeadCapture {
 }
 
 export const dailyPrices = {
-  'Sedan': 44.99,
-  'Minivan Regular': 54.99,
-  'Minivan Luxo': 64.99,
-  'Esportivo': 49.99,
-  'SUV': 54.99,
-  'SUV Luxo': 149.90
+  'Sedan': 70.00,
+  'Minivan Regular': 89.00,
+  'Minivan Luxo': 99.00,
+  'Esportivo': 120.00,
+  'SUV': 80.00,
+  'SUV Luxo': 149.00
 } as const;
 
 export const WHATSAPP_NUMBER = '16893094332';

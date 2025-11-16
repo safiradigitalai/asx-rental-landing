@@ -34,8 +34,8 @@ export default function VehicleCategoriesSection() {
       year: 2020,
       color: 'Laranja',
       passengers: 2,
-      priceRange: '$95-140/dia',
-      dailyPrice: 49.99,
+      priceRange: '$120-145/dia',
+      dailyPrice: 120.00,
       imageUrl: 'https://moparinsiders.com/wp-content/uploads/2022/11/2008-Dodge-Challenger-SRT8-in-HEMI-Orange.-Mecum-1.jpg',
       features: ['Motor V6', 'Esportivo', 'Som Premium', 'Performance']
     },
@@ -46,8 +46,8 @@ export default function VehicleCategoriesSection() {
       year: 2024,
       color: 'Branca/Preta/Prata',
       passengers: 8,
-      priceRange: '$85-120/dia',
-      dailyPrice: 64.99,
+      priceRange: '$99-125/dia',
+      dailyPrice: 99.00,
       imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/2020_Chrysler_Pacifica_Touring-L_in_Bright_White%2C_front_left.jpg/960px-2020_Chrysler_Pacifica_Touring-L_in_Bright_White%2C_front_left.jpg',
       features: ['8 Lugares', 'Couro', 'Tela Touchscreen', 'Câmera de Ré']
     },
@@ -58,8 +58,8 @@ export default function VehicleCategoriesSection() {
       year: 2020,
       color: 'Branca/Preta',
       passengers: 7,
-      priceRange: '$65-85/dia',
-      dailyPrice: 54.99,
+      priceRange: '$89-115/dia',
+      dailyPrice: 89.00,
       imageUrl: 'https://hips.hearstapps.com/hmg-prod/amv-prod-cad-assets/images/16q2/667349/2016-dodge-grand-caravan-review-car-and-driver-photo-669240-s-original.jpg?fill=1:1&resize=1200:*',
       features: ['7 Lugares', 'Porta Traseira Automática', 'Espaço Bagagem', 'GPS']
     },
@@ -70,8 +70,8 @@ export default function VehicleCategoriesSection() {
       year: 2020,
       color: 'Azul',
       passengers: 5,
-      priceRange: '$45-65/dia',
-      dailyPrice: 44.99,
+      priceRange: '$70-90/dia',
+      dailyPrice: 70.00,
       imageUrl: 'https://cdn.jdpower.com/JDPA_2020%20Hyundai%20Elantra%20Sport%20Blue%20Front%20View.jpg',
       features: ['Econômico', 'Ar Condicionado', 'Direção Elétrica', 'Bluetooth']
     },
@@ -82,8 +82,8 @@ export default function VehicleCategoriesSection() {
       year: 2022,
       color: 'Preta',
       passengers: 7,
-      priceRange: '$70-95/dia',
-      dailyPrice: 54.99,
+      priceRange: '$80-105/dia',
+      dailyPrice: 80.00,
       imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Chevrolet_Equinox_LT_%28III%2C_Facelift%29_%E2%80%93_f_05102022.jpg/1200px-Chevrolet_Equinox_LT_%28III%2C_Facelift%29_%E2%80%93_f_05102022.jpg',
       features: ['AWD', 'Porta-Bagagem Elétrica', 'Sensores', 'Apple CarPlay']
     },
@@ -94,8 +94,8 @@ export default function VehicleCategoriesSection() {
       year: 2023,
       color: 'Preta/Azul',
       passengers: 8,
-      priceRange: '$120-160/dia',
-      dailyPrice: 149.90,
+      priceRange: '$149-180/dia',
+      dailyPrice: 149.00,
       imageUrl: '/suburban-certa.jpeg',
       features: ['8 Lugares', 'Luxo Premium', '4WD', 'Teto Solar']
     }
